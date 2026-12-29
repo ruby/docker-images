@@ -11,25 +11,25 @@ Official Ruby Docker images maintained by the Ruby core team.
 Pull the latest stable Ruby image and run it:
 
 ```
-docker pull rubylang/ruby:4.0
-docker run --rm rubylang/ruby:4.0 ruby -v
+docker pull rubylang/ruby:4.1
+docker run --rm rubylang/ruby:4.1 ruby -v
 ```
 
-The `latest` tag points to the most recent stable release of the current latest series (4.0).
+The `latest` tag points to the most recent stable release of the current latest series (4.1).
 
 ## What is this?
 
 This repository provides two flavors of Ruby images for each supported version:
 
-- **Production** (e.g. `rubylang/ruby:4.0-resolute`): minimal image with Ruby and bundler installed.
-- **Development** (e.g. `rubylang/ruby:4.0-dev-resolute`): based on the production image, with `build-essential`, `gdb`, and other development tools added. The `-dev` suffix follows the version number.
+- **Production** (e.g. `rubylang/ruby:4.1-resolute`): minimal image with Ruby and bundler installed.
+- **Development** (e.g. `rubylang/ruby:4.1-dev-resolute`): based on the production image, with `build-essential`, `gdb`, and other development tools added. The `-dev` suffix follows the version number.
 
-The images listed below are based on Ubuntu resolute, noble, or jammy, and are built by running `make install` on the official Ruby source tarball. Unsuffixed tags such as `rubylang/ruby:4.0` and `rubylang/ruby:latest` currently track the resolute images.
+The images listed below are based on Ubuntu resolute, noble, or jammy, and are built by running `make install` on the official Ruby source tarball. Unsuffixed tags such as `rubylang/ruby:4.1` and `rubylang/ruby:latest` currently track the resolute images.
 
-Images may be rebuilt under the same tag, including full version tags such as `4.0.9-resolute`, and environment variables or other details may change without notice. To keep using the same image, pin it by digest:
+Images may be rebuilt under the same tag, including full version tags such as `4.1.0-resolute`, and environment variables or other details may change without notice. To keep using the same image, pin it by digest:
 
 ```
-FROM rubylang/ruby:4.0.9-resolute@sha256:<digest>
+FROM rubylang/ruby:4.1.0-resolute@sha256:<digest>
 ```
 
 ## Images
@@ -43,8 +43,11 @@ FROM rubylang/ruby:4.0.9-resolute@sha256:<digest>
   - `rubylang/ruby:master-debug-dev-resolute`
   - `rubylang/ruby:master-modular-gc-resolute`
   - `rubylang/ruby:master-modular-gc-dev-resolute`
-- 4.0
+- 4.1
   - **`rubylang/ruby:latest`**
+  - `rubylang/ruby:4.1-resolute`
+  - `rubylang/ruby:4.1.0-resolute`
+- 4.0
   - `rubylang/ruby:4.0-resolute`
   - `rubylang/ruby:4.0.9-resolute`
 - 3.4
@@ -63,6 +66,9 @@ FROM rubylang/ruby:4.0.9-resolute@sha256:<digest>
   - `rubylang/ruby:master-debug-dev-noble`
   - `rubylang/ruby:master-modular-gc-noble`
   - `rubylang/ruby:master-modular-gc-dev-noble`
+- 4.1
+  - `rubylang/ruby:4.1-noble`
+  - `rubylang/ruby:4.1.0-noble`
 - 4.0
   - `rubylang/ruby:4.0-noble`
   - `rubylang/ruby:4.0.9-noble`
@@ -82,6 +88,9 @@ FROM rubylang/ruby:4.0.9-resolute@sha256:<digest>
   - `rubylang/ruby:master-debug-dev-jammy`
   - `rubylang/ruby:master-modular-gc-jammy`
   - `rubylang/ruby:master-modular-gc-dev-jammy`
+- 4.1
+  - `rubylang/ruby:4.1-jammy`
+  - `rubylang/ruby:4.1.0-jammy`
 - 4.0
   - `rubylang/ruby:4.0-jammy`
   - `rubylang/ruby:4.0.9-jammy`
@@ -143,7 +152,7 @@ rake docker:build ruby_version=master image_version_suffix=-modular-gc modular_g
 
 ### Triggering a build
 
-Builds can be triggered via GitHub Actions `workflow_dispatch`. Open the Actions tab, select the "Build Docker image with multi-arch" workflow, and run it with a `ruby_version` parameter (e.g. `4.0.9` or `master`).
+Builds can be triggered via GitHub Actions `workflow_dispatch`. Open the Actions tab, select the "Build Docker image with multi-arch" workflow, and run it with a `ruby_version` parameter (e.g. `4.1.0` or `master`).
 
 ### Scheduled builds
 

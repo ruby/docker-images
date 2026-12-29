@@ -1,5 +1,5 @@
 LATEST_UBUNTU_VERSION = "resolute"
-LATEST_RUBY_VERSION = "4.0"
+LATEST_RUBY_VERSION = "4.1"
 
 def with_retry(attempts: 3, wait: 10)
   tries = 0
